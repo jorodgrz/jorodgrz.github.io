@@ -1,2 +1,6 @@
 .DS_Store
 __pycache__/
+
+# Claude instructions stay on this Mac (this repo is public)
+CLAUDE.md
+.claude/

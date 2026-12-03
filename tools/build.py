@@ -16,25 +16,25 @@ LINKEDIN = "https://www.linkedin.com/in/jrodriguezruelas"
 GITHUB = "https://github.com/jorodgrz"
 ORCID = "https://orcid.org/0009-0000-4068-2032"
 DESCRIPTION = "Joseph Rodriguez, astrophysics student at UC San Diego researching merger-driven gamma-ray bursts."  # search results and link previews
-TAGLINE = "Undergraduate Researcher in the Gravitational-Wave Paleontology Lab<br>UC San Diego, B.S. June 2027"
+TAGLINE = "Undergraduate Researcher in the Gravitational Wave Paleontology Lab<br>UC San Diego, B.S. June 2027"
 AVAILABILITY = "Open to full-time work starting June 2027"
 PAPER = "https://ucsdcloud-my.sharepoint.com/:b:/g/personal/jrodriguezruelas_ucsd_edu/IQCAUnEjuA96SbNLmKu8hiqSATThiH5inDEFWXiMMW6b6ho?e=W4PxYm"
 
 ABOUT = [
-    "Astrophysics 4th year at UC San Diego. I research the population of merger-driven gamma-ray bursts (GRB) to predict the rates, delay time, and offset distributions across cosmic time using population synthesis (COMPAS), to validate against LIGO-Virgo-KAGRA, Gamma-Ray Burst, and Kilonova observations.",
+    "Astrophysics 4th year at UC San Diego. I research the population of merger-driven gamma-ray bursts (GRB) to predict the rates, delay-time, and offset distributions across cosmic time using population synthesis (COMPAS), and compare them with LIGO-Virgo-KAGRA, gamma-ray burst, and kilonova observations.",
     f'Right now, I\'m focusing on getting my research published. I\'m also working towards the AWS Machine Learning Engineer certification and other smaller projects. You can reach me at <a class="mail" href="mailto:{CONTACT}">{CONTACT}</a>.',
 ]
 SKILLS = {
-    "Scientific Computing": ["Python (NumPy, SciPy, Pandas, Astropy)", "Git &amp; GitHub", "Data Visualization (Matplotlib, Seaborn)", "PyTest"],
+    "Scientific Computing": ["Python (NumPy, SciPy, Pandas, Astropy)", "Git &amp; GitHub", "Data Visualization (Matplotlib, Seaborn)", "pytest"],
     "Machine Learning": ["PyTorch", "TensorFlow", "Scikit-learn", "XGBoost"],
-    "Infrastructure &amp; Data": ["AWS (EC2, S3, SageMaker)", "PostgreSQL", "Docker", "RedHat Linux", "CI/CD (GitHub Actions)"],
+    "Infrastructure &amp; Data": ["AWS (EC2, S3, SageMaker)", "PostgreSQL", "Docker", "Red Hat Linux", "CI/CD (GitHub Actions)"],
 }
 PROJECTS = [
     ("Hidden Mergers: Self-Supervised Learning on Gamma-Ray Bursts (in progress)",
      "Training a contrastive PyTorch encoder (SimCLR) on Swift/BAT light curves to rank 1,384 long bursts by similarity to known compact-object mergers. Evaluation tests, baselines, and controls were fixed before seeing results.",
      "View repo →", GITHUB + "/GRB-ML"),
     ("The Sea Shells of the Universe: Automating HI Shell Detection",
-     "Trained a U-Net to detect expanding gas shells in radio telescope data (97% recall, F1 0.88). Also found a resolution selection effect in the literature's classification scheme.",
+     "With Eric Chen (equal contribution), trained a U-Net to flag expanding gas shells in radio data: patch-level recall 0.97 and F1 0.88 on held-out galaxies. Also found that the standard shell types track how well a hole is resolved more than a clean physical split.",
      "View paper →", PAPER),
     ("SeaNN It Comin': Coastal Flood Prediction System",
      "A deep learning system for predicting coastal flooding events using GRU (Gated Recurrent Unit) neural networks and temporal feature engineering.",
@@ -52,7 +52,7 @@ LAB = dict(
         "Wrote more than 600 automated tests, including checks against published values. Linting, type checks, and the unit and literature-value tests run in GitHub Actions.",
     ])
 JOBS = [LAB, dict(
-    org="General Atomics", date="Jun 2025 - Aug 2025", role="Infrastructure Engineer",
+    org="General Atomics", date="Jun 2025 - Aug 2025", role="Infrastructure Engineering Intern",
     summary="Supported cloud and on-prem infrastructure operations while building automations and leading applied GenAI adoption.",
     bullets=[
         "Provisioned, configured, and decommissioned Windows/Linux VMs and AWS EC2 instances across a hybrid cloud and on-prem environments.",
@@ -70,10 +70,10 @@ CLUB = dict(
     org="Astronomy Club at UC San Diego", date="Sep 2024 - Present", site="https://astronomyclubatucsandiego-cloud.github.io/astrowebsite/", role="Vice President",
     summary="Helping run the student club for anyone at UC San Diego interested in astronomy and astrophysics.",
     bullets=[
-        "Leading a hackathon on machine learning and AI in physics and astronomy.",
+        "Lead organizer of Hacking The Universe (April 2027), a hackathon on machine learning and AI in physics and astronomy.",
         "Created the club website with Astro and TypeScript, including a panel that calculates tonight's sunset, Moon, and planets for UC San Diego. It deploys automatically through GitHub Actions.",
     ])
-RESEARCH = "I study merger-driven gamma-ray bursts with Prof. Floor Broekgaarden, using COMPAS population synthesis to predict BNS/BHNS merger rates, short-GRB class fractions, and host-galaxy offset distributions. My work combines large-scale simulation analysis, cosmic-integration modeling, and statistical validation against LVK, GRB, and kilonova observational catalogs."
+RESEARCH = "I study merger-driven gamma-ray bursts with Prof. Floor Broekgaarden, using COMPAS population synthesis to predict BNS/BHNS merger rates, short-GRB class fractions, and host-galaxy offset distributions. My work combines large-scale simulation analysis, cosmic-integration modeling, and statistical comparison with LVK, GRB, and kilonova observations."
 ALBUMS = {"photo-class": "Photography Class", "grad-26": "GRAD 26'", "grad-25": "GRAD 25'", "barcelona": "Barcelona", "tenerife": "Tenerife", "lake-tahoe": "Lake Tahoe"}
 PHOTOS = json.loads((ROOT / "tools/photos.json").read_text())
 
@@ -160,7 +160,7 @@ page("", "Joseph Rodriguez", f"""<main>
 <section class="work reveal"><h2 class="h2">Leadership</h2>{job(CLUB)}</section>
 {DIVIDER}
 <section class="contact reveal" id="contacts"><h2 class="h2">Contact</h2><div class="facts">
-<div class="loc"><h3 class="label">Location</h3><p>San Diego, California</p></div>
+<div class="loc"><h3 class="label">Location</h3><p>Los Angeles, California</p></div>
 <div class="edu"><h3 class="label">Education</h3><p>UC San Diego, B.S. in Astrophysical Sciences, expected June 2027.</p></div>
 <div class="mail"><h3 class="label">Email</h3>{MAIL}</div>
 <div class="award"><h3 class="label">Awards</h3><p>Hispanic Scholarship Fund Scholar</p></div>
@@ -176,7 +176,7 @@ page("research/", "Research — Joseph Rodriguez", f"""<main class="narrow">
 
 tiles = "".join(f'<a class="tile" href="/photography/{s}/">{img(PHOTOS[s][0], "(max-width:809px) 60vw, 600px", "", "")}<span>{t}</span></a>' for s, t in ALBUMS.items())
 page("photography/", "Photography — Joseph Rodriguez", f"""<main class="narrow">
-<section class="row intro"><p class="label">Photography</p><div><h1 class="h1 mid">Photography</h1><p>Based in San Diego, California</p></div></section>
+<section class="row intro"><p class="label">Photography</p><div><h1 class="h1 mid">Photography</h1><p>Based in Los Angeles, California</p></div></section>
 {DIVIDER}
 <section class="tiles">{tiles}</section>
 </main>""")
