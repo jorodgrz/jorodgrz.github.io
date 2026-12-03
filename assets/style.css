@@ -112,7 +112,7 @@ main{padding:96px var(--pad) 0;width:100%}
 /* Footer */
 .footer{margin-top:auto;padding:48px var(--pad) 48px;display:flex;justify-content:space-between;align-items:center}
 .notfound .footer{padding-top:96px;padding-bottom:96px}
-.footer .wordmark{width:210px;height:66px;object-fit:cover;margin-bottom:8px}
+.footer .wordmark{width:175px;height:auto;margin-bottom:12px}
 .footer .email{color:var(--ink);margin-bottom:14px}
 .footer .social{padding-left:2px}
 .footer .social a+a{margin-left:10px}
@@ -163,12 +163,11 @@ main{padding:96px var(--pad) 0;width:100%}
 @media (max-width:380px){.missing .h2{font-size:40px;line-height:48px}}
 @media print{.reveal.pre{opacity:1;transform:none}}
 .case sup{line-height:0}
-.about .mail{text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
 .job .label+.link{display:inline-block;margin-top:14.5px}
 
 /* Line the logos up with the page edge (the images have built-in side space) */
 .header .logo img{margin-left:-29px}
-.footer .wordmark{margin-left:-22px}
+.footer .wordmark{margin-left:-4px}
 @media (max-width:809.98px){
   .header .logo img{margin-left:-16px}
   .footer{text-align:center}

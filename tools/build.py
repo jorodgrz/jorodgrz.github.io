@@ -22,7 +22,7 @@ PAPER = "https://ucsdcloud-my.sharepoint.com/:b:/g/personal/jrodriguezruelas_ucs
 
 ABOUT = [
     "Astrophysics 4th year at UC San Diego. I research the population of merger-driven gamma-ray bursts (GRB) to predict the rates, delay-time, and offset distributions across cosmic time using population synthesis (COMPAS), and compare them with LIGO-Virgo-KAGRA, gamma-ray burst, and kilonova observations.",
-    f'Right now, I\'m focusing on getting my research published. I\'m also working towards the AWS Machine Learning Engineer certification and other smaller projects. You can reach me at <a class="mail" href="mailto:{CONTACT}">{CONTACT}</a>.',
+    f'Right now, I\'m focusing on getting my research published. I\'m also working towards the AWS Machine Learning Engineer certification and other smaller projects.',
 ]
 SKILLS = {
     "Scientific Computing": ["Python (NumPy, SciPy, Pandas, Astropy)", "Git &amp; GitHub", "Data Visualization (Matplotlib, Seaborn)", "pytest"],
@@ -116,7 +116,7 @@ def page(path, title, body, cls="", desc=DESCRIPTION):
 </header>
 {body}
 <footer class="footer reveal">
-<div><img class="wordmark" src="/assets/img/wordmark.webp" width="2172" height="680" alt="Joseph Rodriguez"><p>{AVAILABILITY}</p></div>
+<div><img class="wordmark" src="/assets/img/wordmark-name.webp" width="1807" height="252" alt="Joseph Rodriguez"><p>{AVAILABILITY}</p></div>
 <div>{MAIL}{SOCIAL}</div>
 </footer>
 </body>
@@ -178,7 +178,7 @@ page("", "Joseph Rodriguez", f"""<main class="home">
 </main>""", "home")
 
 page("research/", "Research — Joseph Rodriguez", f"""<main class="narrow">
-<section class="intro"><h1 class="h1">Research</h1><p>{RESEARCH}</p></section>
+<section class="intro"><h1 class="h1">Research</h1><p>{RESEARCH}</p><p>This page is in progress. More detail on the GRB work is coming.</p></section>
 {DIVIDER}
 <section class="position"><h2 class="h2">Current Position</h2>{job(LAB)}</section>
 </main>""")
