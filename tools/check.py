@@ -41,7 +41,7 @@ for file in pages:
     name, html = str(file.relative_to(ROOT)), file.read_text()
     page = Page()
     page.feed(html)
-    if "you@example.com" in html and not DRAFT:
+    if re.search(r"mailto:[^\"]*@(example|address)\.com", html) and not DRAFT:
         errors.append(f"{name}: placeholder email (build with SITE_EMAIL set)")
     if PHONE.search(re.sub(r"<[^>]+>", " ", html)):
         errors.append(f"{name}: looks like it contains a phone number")
