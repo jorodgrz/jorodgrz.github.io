@@ -1,0 +1,502 @@
+{
+ "grad-26": [
+  {
+   "name": "grad-26-00",
+   "col": 0,
+   "hero": true,
+   "w": 5201,
+   "h": 3467
+  },
+  {
+   "name": "grad-26-01",
+   "col": 0,
+   "hero": false,
+   "w": 5303,
+   "h": 3535
+  },
+  {
+   "name": "grad-26-02",
+   "col": 0,
+   "hero": false,
+   "w": 3232,
+   "h": 4848
+  },
+  {
+   "name": "grad-26-03",
+   "col": 0,
+   "hero": false,
+   "w": 3909,
+   "h": 5864
+  },
+  {
+   "name": "grad-26-04",
+   "col": 0,
+   "hero": false,
+   "w": 3779,
+   "h": 5669
+  },
+  {
+   "name": "grad-26-05",
+   "col": 0,
+   "hero": false,
+   "w": 3816,
+   "h": 5724
+  },
+  {
+   "name": "grad-26-06",
+   "col": 0,
+   "hero": false,
+   "w": 3789,
+   "h": 5684
+  },
+  {
+   "name": "grad-26-07",
+   "col": 0,
+   "hero": false,
+   "w": 3426,
+   "h": 5139
+  },
+  {
+   "name": "grad-26-08",
+   "col": 0,
+   "hero": false,
+   "w": 2649,
+   "h": 3973
+  },
+  {
+   "name": "grad-26-09",
+   "col": 1,
+   "hero": false,
+   "w": 3721,
+   "h": 5582
+  },
+  {
+   "name": "grad-26-10",
+   "col": 1,
+   "hero": false,
+   "w": 3567,
+   "h": 5350
+  },
+  {
+   "name": "grad-26-11",
+   "col": 1,
+   "hero": false,
+   "w": 4000,
+   "h": 6000
+  },
+  {
+   "name": "grad-26-12",
+   "col": 1,
+   "hero": false,
+   "w": 4000,
+   "h": 6000
+  },
+  {
+   "name": "grad-26-13",
+   "col": 1,
+   "hero": false,
+   "w": 6000,
+   "h": 4000
+  },
+  {
+   "name": "grad-26-14",
+   "col": 1,
+   "hero": false,
+   "w": 5975,
+   "h": 3983
+  },
+  {
+   "name": "grad-26-15",
+   "col": 1,
+   "hero": false,
+   "w": 6000,
+   "h": 4000
+  }
+ ],
+ "grad-25": [
+  {
+   "name": "grad-25-00",
+   "col": 0,
+   "hero": true,
+   "w": 3663,
+   "h": 5494
+  },
+  {
+   "name": "grad-25-01",
+   "col": 0,
+   "hero": false,
+   "w": 3784,
+   "h": 5676
+  },
+  {
+   "name": "grad-25-02",
+   "col": 0,
+   "hero": false,
+   "w": 3011,
+   "h": 4516
+  },
+  {
+   "name": "grad-25-03",
+   "col": 0,
+   "hero": false,
+   "w": 3614,
+   "h": 5421
+  },
+  {
+   "name": "grad-25-04",
+   "col": 0,
+   "hero": false,
+   "w": 2945,
+   "h": 4417
+  },
+  {
+   "name": "grad-25-05",
+   "col": 0,
+   "hero": false,
+   "w": 3874,
+   "h": 5811
+  },
+  {
+   "name": "grad-25-06",
+   "col": 0,
+   "hero": false,
+   "w": 3985,
+   "h": 5977
+  },
+  {
+   "name": "grad-25-07",
+   "col": 0,
+   "hero": false,
+   "w": 3937,
+   "h": 5905
+  },
+  {
+   "name": "grad-25-08",
+   "col": 0,
+   "hero": false,
+   "w": 6000,
+   "h": 4000
+  },
+  {
+   "name": "grad-25-09",
+   "col": 1,
+   "hero": false,
+   "w": 3415,
+   "h": 5122
+  },
+  {
+   "name": "grad-25-10",
+   "col": 1,
+   "hero": false,
+   "w": 3513,
+   "h": 5270
+  },
+  {
+   "name": "grad-25-11",
+   "col": 1,
+   "hero": false,
+   "w": 3860,
+   "h": 5790
+  },
+  {
+   "name": "grad-25-12",
+   "col": 1,
+   "hero": false,
+   "w": 3940,
+   "h": 5910
+  },
+  {
+   "name": "grad-25-13",
+   "col": 1,
+   "hero": false,
+   "w": 4000,
+   "h": 6000
+  },
+  {
+   "name": "grad-25-14",
+   "col": 1,
+   "hero": false,
+   "w": 5421,
+   "h": 3614
+  },
+  {
+   "name": "grad-25-15",
+   "col": 1,
+   "hero": false,
+   "w": 3823,
+   "h": 5735
+  }
+ ],
+ "barcelona": [
+  {
+   "name": "barcelona-00",
+   "col": 0,
+   "hero": true,
+   "w": 5446,
+   "h": 3631
+  },
+  {
+   "name": "barcelona-01",
+   "col": 0,
+   "hero": false,
+   "w": 3965,
+   "h": 5947
+  },
+  {
+   "name": "barcelona-02",
+   "col": 0,
+   "hero": false,
+   "w": 5150,
+   "h": 3433
+  },
+  {
+   "name": "barcelona-03",
+   "col": 0,
+   "hero": false,
+   "w": 3653,
+   "h": 5480
+  },
+  {
+   "name": "barcelona-04",
+   "col": 0,
+   "hero": false,
+   "w": 3854,
+   "h": 5781
+  },
+  {
+   "name": "barcelona-05",
+   "col": 0,
+   "hero": false,
+   "w": 6000,
+   "h": 4000
+  },
+  {
+   "name": "barcelona-06",
+   "col": 0,
+   "hero": false,
+   "w": 3636,
+   "h": 5454
+  },
+  {
+   "name": "barcelona-07",
+   "col": 0,
+   "hero": false,
+   "w": 3691,
+   "h": 5536
+  },
+  {
+   "name": "barcelona-08",
+   "col": 0,
+   "hero": false,
+   "w": 6000,
+   "h": 4000
+  },
+  {
+   "name": "barcelona-09",
+   "col": 1,
+   "hero": false,
+   "w": 5876,
+   "h": 3917
+  },
+  {
+   "name": "barcelona-10",
+   "col": 1,
+   "hero": false,
+   "w": 4000,
+   "h": 6000
+  },
+  {
+   "name": "barcelona-11",
+   "col": 1,
+   "hero": false,
+   "w": 4000,
+   "h": 6000
+  },
+  {
+   "name": "barcelona-12",
+   "col": 1,
+   "hero": false,
+   "w": 6000,
+   "h": 4000
+  },
+  {
+   "name": "barcelona-13",
+   "col": 1,
+   "hero": false,
+   "w": 4000,
+   "h": 6000
+  },
+  {
+   "name": "barcelona-14",
+   "col": 1,
+   "hero": false,
+   "w": 3731,
+   "h": 5597
+  },
+  {
+   "name": "barcelona-15",
+   "col": 1,
+   "hero": false,
+   "w": 4000,
+   "h": 6000
+  }
+ ],
+ "tenerife": [
+  {
+   "name": "tenerife-00",
+   "col": 0,
+   "hero": true,
+   "w": 6000,
+   "h": 4000
+  },
+  {
+   "name": "tenerife-01",
+   "col": 0,
+   "hero": false,
+   "w": 6000,
+   "h": 4000
+  },
+  {
+   "name": "tenerife-02",
+   "col": 0,
+   "hero": false,
+   "w": 4000,
+   "h": 6000
+  },
+  {
+   "name": "tenerife-03",
+   "col": 0,
+   "hero": false,
+   "w": 4000,
+   "h": 6000
+  },
+  {
+   "name": "tenerife-04",
+   "col": 0,
+   "hero": false,
+   "w": 4000,
+   "h": 6000
+  },
+  {
+   "name": "tenerife-05",
+   "col": 0,
+   "hero": false,
+   "w": 4000,
+   "h": 6000
+  },
+  {
+   "name": "tenerife-06",
+   "col": 1,
+   "hero": false,
+   "w": 2470,
+   "h": 3705
+  },
+  {
+   "name": "tenerife-07",
+   "col": 1,
+   "hero": false,
+   "w": 4000,
+   "h": 6000
+  },
+  {
+   "name": "tenerife-08",
+   "col": 1,
+   "hero": false,
+   "w": 4000,
+   "h": 6000
+  },
+  {
+   "name": "tenerife-09",
+   "col": 1,
+   "hero": false,
+   "w": 4000,
+   "h": 6000
+  },
+  {
+   "name": "tenerife-10",
+   "col": 1,
+   "hero": false,
+   "w": 6000,
+   "h": 4000
+  }
+ ],
+ "lake-tahoe": [
+  {
+   "name": "lake-tahoe-00",
+   "col": 0,
+   "hero": true,
+   "w": 5393,
+   "h": 3595
+  },
+  {
+   "name": "lake-tahoe-01",
+   "col": 0,
+   "hero": false,
+   "w": 3844,
+   "h": 5766
+  },
+  {
+   "name": "lake-tahoe-02",
+   "col": 0,
+   "hero": false,
+   "w": 5924,
+   "h": 3949
+  },
+  {
+   "name": "lake-tahoe-03",
+   "col": 0,
+   "hero": false,
+   "w": 3530,
+   "h": 5295
+  },
+  {
+   "name": "lake-tahoe-04",
+   "col": 0,
+   "hero": false,
+   "w": 3294,
+   "h": 2196
+  },
+  {
+   "name": "lake-tahoe-05",
+   "col": 0,
+   "hero": false,
+   "w": 3562,
+   "h": 2375
+  },
+  {
+   "name": "lake-tahoe-06",
+   "col": 1,
+   "hero": false,
+   "w": 6000,
+   "h": 4000
+  },
+  {
+   "name": "lake-tahoe-07",
+   "col": 1,
+   "hero": false,
+   "w": 6000,
+   "h": 4000
+  },
+  {
+   "name": "lake-tahoe-08",
+   "col": 1,
+   "hero": false,
+   "w": 3585,
+   "h": 2390
+  },
+  {
+   "name": "lake-tahoe-09",
+   "col": 1,
+   "hero": false,
+   "w": 2701,
+   "h": 4052
+  },
+  {
+   "name": "lake-tahoe-10",
+   "col": 1,
+   "hero": false,
+   "w": 3409,
+   "h": 2273
+  }
+ ]
+}
