@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jorodgrz.github.io/sitemap.xml
+Sitemap: https://josephruelas.com/sitemap.xml

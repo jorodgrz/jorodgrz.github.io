@@ -30,7 +30,7 @@
   },
   {
    "name": "grad-26-04",
-   "col": 0,
+   "col": 1,
    "hero": false,
    "w": 3779,
    "h": 5669
@@ -172,7 +172,7 @@
   },
   {
    "name": "grad-25-08",
-   "col": 0,
+   "col": 1,
    "hero": false,
    "w": 6000,
    "h": 4000
@@ -251,7 +251,7 @@
   },
   {
    "name": "barcelona-03",
-   "col": 0,
+   "col": 1,
    "hero": false,
    "w": 3653,
    "h": 5480
@@ -293,7 +293,7 @@
   },
   {
    "name": "barcelona-09",
-   "col": 1,
+   "col": 0,
    "hero": false,
    "w": 5876,
    "h": 3917
@@ -314,7 +314,7 @@
   },
   {
    "name": "barcelona-12",
-   "col": 1,
+   "col": 0,
    "hero": false,
    "w": 6000,
    "h": 4000
@@ -437,7 +437,7 @@
   },
   {
    "name": "lake-tahoe-02",
-   "col": 0,
+   "col": 1,
    "hero": false,
    "w": 5924,
    "h": 3949
@@ -451,14 +451,14 @@
   },
   {
    "name": "lake-tahoe-04",
-   "col": 0,
+   "col": 1,
    "hero": false,
    "w": 3294,
    "h": 2196
   },
   {
    "name": "lake-tahoe-05",
-   "col": 0,
+   "col": 1,
    "hero": false,
    "w": 3562,
    "h": 2375
@@ -486,7 +486,7 @@
   },
   {
    "name": "lake-tahoe-09",
-   "col": 1,
+   "col": 0,
    "hero": false,
    "w": 2701,
    "h": 4052
@@ -497,6 +497,112 @@
    "hero": false,
    "w": 3409,
    "h": 2273
+  }
+ ],
+ "photo-class": [
+  {
+   "name": "photo-class-00",
+   "col": 0,
+   "hero": true,
+   "w": 5909,
+   "h": 3939,
+   "alt": "Two people sitting on a bluff above the ocean at sunset"
+  },
+  {
+   "name": "photo-class-01",
+   "col": 0,
+   "hero": false,
+   "w": 1728,
+   "h": 2304,
+   "alt": "Mirrored concrete architecture forming an X against the sky"
+  },
+  {
+   "name": "photo-class-02",
+   "col": 1,
+   "hero": false,
+   "w": 4674,
+   "h": 3116,
+   "alt": "African grey parrot on a branch, holding food to its beak"
+  },
+  {
+   "name": "photo-class-03",
+   "col": 1,
+   "hero": false,
+   "w": 1728,
+   "h": 2304,
+   "alt": "Mirrored buildings with rounded windows framing a strip of blue sky"
+  },
+  {
+   "name": "photo-class-04",
+   "col": 0,
+   "hero": false,
+   "w": 6000,
+   "h": 4000,
+   "alt": "Black and white view of a lookout platform above the ocean"
+  },
+  {
+   "name": "photo-class-05",
+   "col": 0,
+   "hero": false,
+   "w": 1728,
+   "h": 2304,
+   "alt": "Mirrored palm-lined hillside with a yellow paraglider"
+  },
+  {
+   "name": "photo-class-06",
+   "col": 1,
+   "hero": false,
+   "w": 2395,
+   "h": 1597,
+   "alt": "Close-up of a blue-and-yellow macaw"
+  },
+  {
+   "name": "photo-class-07",
+   "col": 0,
+   "hero": false,
+   "w": 4697,
+   "h": 3131,
+   "alt": "Desserts topped with flowers and an iced matcha on a green table"
+  },
+  {
+   "name": "photo-class-08",
+   "col": 1,
+   "hero": false,
+   "w": 1728,
+   "h": 2304,
+   "alt": "Mirrored hexagonal canopies against a blue sky"
+  },
+  {
+   "name": "photo-class-09",
+   "col": 1,
+   "hero": false,
+   "w": 5217,
+   "h": 3478,
+   "alt": "Blue-and-yellow macaw perched on a branch"
+  },
+  {
+   "name": "photo-class-10",
+   "col": 0,
+   "hero": false,
+   "w": 1728,
+   "h": 2304,
+   "alt": "Mirrored zigzag concrete rooflines"
+  },
+  {
+   "name": "photo-class-11",
+   "col": 0,
+   "hero": false,
+   "w": 5663,
+   "h": 3775,
+   "alt": "Black and white view of a running track at night"
+  },
+  {
+   "name": "photo-class-12",
+   "col": 1,
+   "hero": false,
+   "w": 1728,
+   "h": 2304,
+   "alt": "Mirrored dark rock and layered cliffs at dusk"
   }
  ]
 }

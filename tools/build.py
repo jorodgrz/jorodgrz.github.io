@@ -10,7 +10,7 @@ import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SITE = "https://jorodgrz.github.io"
+SITE = "https://josephruelas.com"
 CONTACT = os.environ.get("SITE_EMAIL", "you@example.com")
 LINKEDIN = "https://www.linkedin.com/in/jrodriguezruelas"
 GITHUB = "https://github.com/jorodgrz"
@@ -74,7 +74,7 @@ CLUB = dict(
         "Created the club website with Astro and TypeScript, including a panel that calculates tonight's sunset, Moon, and planets for UC San Diego. It deploys automatically through GitHub Actions.",
     ])
 RESEARCH = "I study merger-driven gamma-ray bursts with Prof. Floor Broekgaarden, using COMPAS population synthesis to predict BNS/BHNS merger rates, short-GRB class fractions, and host-galaxy offset distributions. My work combines large-scale simulation analysis, cosmic-integration modeling, and statistical validation against LVK, GRB, and kilonova observational catalogs."
-ALBUMS = {"grad-26": "GRAD 26'", "grad-25": "GRAD 25'", "barcelona": "Barcelona", "tenerife": "Tenerife", "lake-tahoe": "Lake Tahoe"}
+ALBUMS = {"photo-class": "Photography Class", "grad-26": "GRAD 26'", "grad-25": "GRAD 25'", "barcelona": "Barcelona", "tenerife": "Tenerife", "lake-tahoe": "Lake Tahoe"}
 PHOTOS = json.loads((ROOT / "tools/photos.json").read_text())
 
 COPY = '<button class="copy" type="button" aria-label="Copy to clipboard"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="4" width="11" height="13" rx="2"/><rect x="4" y="8" width="11" height="13" rx="2"/></svg></button>'
@@ -83,7 +83,7 @@ SOCIAL = f'<div class="social"><a href="{LINKEDIN}" aria-label="LinkedIn"><i cla
 DIVIDER = '<hr class="divider">'
 # The Résumé button appears once assets/resume.pdf exists.
 RESUME = '<a class="btn" href="/assets/resume.pdf">Résumé</a>' if (ROOT / "assets/resume.pdf").exists() else ""
-ACTIONS = f'<div class="actions">{RESUME}<a class="btn" href="mailto:{CONTACT}">Email</a></div>'
+ACTIONS = f'<div class="actions">{RESUME}</div>' if RESUME else ""
 
 
 def page(path, title, body, cls="", desc=DESCRIPTION):
@@ -120,7 +120,6 @@ def page(path, title, body, cls="", desc=DESCRIPTION):
 <div><img class="wordmark" src="/assets/img/wordmark.webp" width="2172" height="680" alt="Joseph Rodriguez"><p>{AVAILABILITY}</p></div>
 <div>{MAIL}{SOCIAL}</div>
 </footer>
-<div class="blur" aria-hidden="true">{'<i></i>' * 8}</div>
 </body>
 </html>
 """
@@ -184,13 +183,16 @@ page("photography/", "Photography — Joseph Rodriguez", f"""<main class="narrow
 
 for slug, title in ALBUMS.items():
     cover, *rest = PHOTOS[slug]
+    # Column widths that make both columns end at the same height (792px of photos, 16px gaps)
+    (r0, g0), (r1, g1) = [(sum(p["h"] / p["w"] for p in rest if p["col"] == c), 16 * (sum(p["col"] == c for p in rest) - 1)) for c in (0, 1)]
+    left = (792 * r1 + g1 - g0) / (r0 + r1) / 792
     cols = "".join(
-        "<div>" + "".join(img(p, "(max-width:809px) 50vw, 396px", f"{title} photo {int(p['name'][-2:]) + 1}") for p in rest if p["col"] == c) + "</div>"
+        "<div>" + "".join(img(p, "(max-width:809px) 50vw, 396px", p.get("alt") or f"{title} photo {int(p['name'][-2:]) + 1}") for p in rest if p["col"] == c) + "</div>"
         for c in (0, 1))
     page(f"photography/{slug}/", f"{title} — Photography", f"""<main class="narrow">
 <a class="back" href="/photography/">← Photography</a><h1 class="h1">{title}</h1>
-{img(cover, "(max-width:809px) 100vw, 808px", f"{title} cover photo", 'class="cover"')}
-<section class="columns">{cols}</section>
+{img(cover, "(max-width:809px) 100vw, 808px", cover.get("alt") or f"{title} cover photo", 'class="cover"')}
+<section class="columns" style="grid-template-columns:{left:.4f}fr {1 - left:.4f}fr">{cols}</section>
 </main>""", "album", f"{title}, photographed by Joseph Rodriguez")
 
 page("404.html", "Page not found — Joseph Rodriguez", """<main class="missing"><h1 class="h2">This page doesn't exist.</h1><p>You might have followed a broken link or mistyped the address. Either way, there's nothing here.</p><a class="btn" href="/">Back to home</a></main>""", "notfound")

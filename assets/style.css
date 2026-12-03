@@ -62,7 +62,7 @@ main{padding:96px var(--pad) 0;width:100%}
 .projects{margin-top:97.2px}
 .projects+.divider{margin-top:96.8px}
 .projects article+article{margin-top:26px}
-.projects article p{text-align:justify;margin:8px 0 9px}
+.projects article p{margin:8px 0 9px}
 
 .work .h2{margin-top:-3.6px;margin-bottom:59.2px}
 .job+.job{margin-top:64px}
@@ -102,8 +102,8 @@ main{padding:96px var(--pad) 0;width:100%}
 .tile span{position:absolute;z-index:1;left:12px;bottom:12px;color:#fff;font:600 14px/16.8px Inter,sans-serif;letter-spacing:0}
 .back{display:block;width:fit-content;line-height:18px;margin:1px 0 18px}
 .cover{width:100%;height:420px;object-fit:cover;margin:96px 0}
-.columns{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
-.columns>div{display:grid;gap:16px}
+.columns{display:grid;gap:16px;align-items:start}
+.columns>div{display:grid;gap:16px;min-width:0}
 .columns img{width:100%;height:auto}
 
 /* 404 */
@@ -112,25 +112,13 @@ main{padding:96px var(--pad) 0;width:100%}
 .missing p{margin:24px 0}
 
 /* Footer */
-.footer{margin-top:auto;padding:178px var(--pad) 46px;display:flex;justify-content:space-between;align-items:center}
+.footer{margin-top:auto;padding:48px var(--pad) 48px;display:flex;justify-content:space-between;align-items:center}
 .notfound .footer{padding-top:96px;padding-bottom:96px}
 .footer .wordmark{width:210px;height:66px;object-fit:cover;margin-bottom:8px}
 .footer .email{color:var(--ink);margin-bottom:14px}
 .footer .social{padding-left:2px}
 .footer .social a+a{margin-left:10px}
 .footer .social a+a+a{margin-left:8px}
-
-/* Progressive blur along the bottom of the window */
-.blur{position:fixed;inset:auto 0 -3px;height:184px;z-index:2;pointer-events:none}
-.blur i{position:absolute;inset:0}
-.blur i:nth-child(1){-webkit-backdrop-filter:blur(.078px);backdrop-filter:blur(.078px);-webkit-mask-image:linear-gradient(transparent 0,#000 12.5%,#000 25%,transparent 37.5%);mask-image:linear-gradient(transparent 0,#000 12.5%,#000 25%,transparent 37.5%)}
-.blur i:nth-child(2){-webkit-backdrop-filter:blur(.156px);backdrop-filter:blur(.156px);-webkit-mask-image:linear-gradient(transparent 12.5%,#000 25%,#000 37.5%,transparent 50%);mask-image:linear-gradient(transparent 12.5%,#000 25%,#000 37.5%,transparent 50%)}
-.blur i:nth-child(3){-webkit-backdrop-filter:blur(.3125px);backdrop-filter:blur(.3125px);-webkit-mask-image:linear-gradient(transparent 25%,#000 37.5%,#000 50%,transparent 62.5%);mask-image:linear-gradient(transparent 25%,#000 37.5%,#000 50%,transparent 62.5%)}
-.blur i:nth-child(4){-webkit-backdrop-filter:blur(.625px);backdrop-filter:blur(.625px);-webkit-mask-image:linear-gradient(transparent 37.5%,#000 50%,#000 62.5%,transparent 75%);mask-image:linear-gradient(transparent 37.5%,#000 50%,#000 62.5%,transparent 75%)}
-.blur i:nth-child(5){-webkit-backdrop-filter:blur(1.25px);backdrop-filter:blur(1.25px);-webkit-mask-image:linear-gradient(transparent 50%,#000 62.5%,#000 75%,transparent 87.5%);mask-image:linear-gradient(transparent 50%,#000 62.5%,#000 75%,transparent 87.5%)}
-.blur i:nth-child(6){-webkit-backdrop-filter:blur(2.5px);backdrop-filter:blur(2.5px);-webkit-mask-image:linear-gradient(transparent 62.5%,#000 75%,#000 87.5%,transparent);mask-image:linear-gradient(transparent 62.5%,#000 75%,#000 87.5%,transparent)}
-.blur i:nth-child(7){-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);-webkit-mask-image:linear-gradient(transparent 75%,#000 87.5%,#000);mask-image:linear-gradient(transparent 75%,#000 87.5%,#000)}
-.blur i:nth-child(8){-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);-webkit-mask-image:linear-gradient(transparent 87.5%,#000);mask-image:linear-gradient(transparent 87.5%,#000)}
 
 /* Entrance animation. JavaScript adds .pre, so content stays visible without it. */
 @media (prefers-reduced-motion:no-preference){
@@ -153,7 +141,7 @@ main{padding:96px var(--pad) 0;width:100%}
 
 @media (max-width:809.98px){
   :root{--pad:16px}
-  .header{flex-wrap:wrap;margin:0 16px;padding:16px}
+  .header{flex-wrap:wrap;padding:16px}
   .header .logo img{width:140px;height:51px}
   .menu{display:block}
   .nav{display:none;flex-direction:column;width:100%}
@@ -186,7 +174,23 @@ main{padding:96px var(--pad) 0;width:100%}
 }
 @media (max-width:480px){.hero h1{width:100vw;overflow:hidden;display:flex;justify-content:center}.hero .wordmark{flex:none}}
 @media (max-width:380px){.hero .wordmark{width:calc(100vw + 50px);height:auto}.missing .h2{font-size:40px;line-height:48px}}
-@media print{.blur{display:none}.reveal.pre{opacity:1;transform:none}}
+@media print{.reveal.pre{opacity:1;transform:none}}
 .case sup{line-height:0}
 .about .mail{text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
 .job .label+.link{display:inline-block;margin-top:14.5px}
+
+/* Line the logos up with the page edge (the images have built-in side space) */
+.header .logo img{margin-left:-29px}
+.footer .wordmark{margin-left:-22px}
+@media (max-width:809.98px){
+  .header .logo img{margin-left:-16px}
+  .footer{text-align:center}
+  .footer>div{display:flex;flex-direction:column;align-items:center}
+  .footer .wordmark{margin-left:0}
+  .footer .social{padding-left:0}
+  .intro,.position .row{grid-template-columns:100%}
+  .intro>.label{display:none}
+  .intro .h1,.intro .h1.mid{font-size:min(64px,14vw);line-height:1.1}
+  .position .side{margin-bottom:24px}
+}
+@media (max-width:809.98px){.album .h1{font-size:min(84px,15vw);line-height:1.1}}
