@@ -35,7 +35,6 @@ main{padding:96px var(--pad) 0;width:100%}
 .h1{font-size:84px;line-height:84px;font-weight:700;letter-spacing:-.04em;color:var(--ink)}
 .h1.mid{font-size:56px;line-height:61.6px}
 .sub{font-size:16px;line-height:27.2px;font-weight:400;letter-spacing:-.02em;color:#0a0a0a}
-.skills .sub{color:var(--ink)}
 .row{display:grid;grid-template-columns:40% 60%}
 .row>.label{padding-top:1.7px}
 .link{display:block;line-height:18px;width:fit-content}
@@ -56,11 +55,6 @@ main{padding:96px var(--pad) 0;width:100%}
 .about{margin-top:98px}
 .about p+p{margin-top:24px}
 
-.skills{display:grid;gap:41px}
-.chips{display:flex;flex-wrap:wrap;gap:10px 4px;margin-top:12px;max-width:500px}
-.chips li{padding:8px 12px;border-radius:8px;box-shadow:inset 0 0 0 1px var(--line)}
-.projects{margin-top:97.2px}
-.projects+.divider{margin-top:96.8px}
 .projects article+article{margin-top:26px}
 .projects article p{margin:8px 0 9px}
 
@@ -100,6 +94,7 @@ main{padding:96px var(--pad) 0;width:100%}
 .tile span{position:absolute;z-index:1;left:12px;bottom:12px;color:#fff;font:600 14px/16.8px Inter,sans-serif;letter-spacing:0}
 .back{display:block;width:fit-content;line-height:18px;margin:1px 0 18px}
 .cover{width:100%;height:420px;object-fit:cover;margin:96px 0}
+.cover.full{height:auto}
 .columns{display:grid;gap:16px;align-items:start}
 .columns>div{display:grid;gap:16px;min-width:0}
 .columns img{width:100%;height:auto}
@@ -163,6 +158,7 @@ main{padding:96px var(--pad) 0;width:100%}
 @media (max-width:380px){.missing .h2{font-size:40px;line-height:48px}}
 @media print{.reveal.pre{opacity:1;transform:none}}
 .case sup{line-height:0}
+.about .mail{text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
 .job .label+.link{display:inline-block;margin-top:14.5px}
 
 /* Line the logos up with the page edge (the images have built-in side space) */

@@ -15,56 +15,49 @@ CONTACT = os.environ.get("SITE_EMAIL", "you@example.com")
 LINKEDIN = "https://www.linkedin.com/in/jrodriguezruelas"
 GITHUB = "https://github.com/jorodgrz"
 ORCID = "https://orcid.org/0009-0000-4068-2032"
-DESCRIPTION = "Joseph Rodriguez, astrophysics student at UC San Diego researching merger-driven gamma-ray bursts."  # search results and link previews
+DESCRIPTION = "Joseph Rodriguez, UC San Diego student seeking systems, software and data engineering roles. Research on merger-driven gamma-ray bursts."  # search results and link previews
 TAGLINE = "Undergraduate Researcher in the Gravitational Wave Paleontology Lab<br>UC San Diego, B.S. June 2027"
 AVAILABILITY = "Open to full-time work starting June 2027"
 PAPER = "https://ucsdcloud-my.sharepoint.com/:b:/g/personal/jrodriguezruelas_ucsd_edu/IQCAUnEjuA96SbNLmKu8hiqSATThiH5inDEFWXiMMW6b6ho?e=W4PxYm"
 
 ABOUT = [
-    "Astrophysics 4th year at UC San Diego. I research the population of merger-driven gamma-ray bursts (GRB) to predict the rates, delay-time, and offset distributions across cosmic time using population synthesis (COMPAS), and compare them with LIGO-Virgo-KAGRA, gamma-ray burst, and kilonova observations.",
-    f'Right now, I\'m focusing on getting my research published. I\'m also working towards the AWS Machine Learning Engineer certification and other smaller projects.',
+    "Astrophysics 4th year at UC San Diego. I research the population of merger-driven gamma-ray bursts (GRB) to predict the rates, delay time, and offset distributions across cosmic time using population synthesis (COMPAS), and compare them with LIGO-Virgo-KAGRA, gamma-ray burst, and kilonova observations.",
+    f'Right now, I\'m focusing on getting my research published and I\'m seeking full-time systems, software and data engineering roles. I\'m also working towards the AWS Machine Learning Engineer certification and other smaller projects. You can reach me at <a class="mail" href="mailto:{CONTACT}">{CONTACT}</a>.',
 ]
-SKILLS = {
-    "Scientific Computing": ["Python (NumPy, SciPy, Pandas, Astropy)", "Git &amp; GitHub", "Data Visualization (Matplotlib, Seaborn)", "pytest"],
-    "Machine Learning": ["PyTorch", "TensorFlow", "Scikit-learn", "XGBoost"],
-    "Infrastructure &amp; Data": ["AWS (EC2, S3, SageMaker)", "PostgreSQL", "Docker", "Red Hat Linux", "CI/CD (GitHub Actions)"],
-}
 PROJECTS = [
-    ("Hidden Mergers: Self-Supervised Learning on Gamma-Ray Bursts (in progress)",
-     "Training a contrastive PyTorch encoder (SimCLR) on Swift/BAT light curves to rank 1,384 long bursts by similarity to known compact-object mergers. Evaluation tests, baselines, and controls were fixed before seeing results.",
-     "View repo →", GITHUB + "/GRB-ML"),
     ("The Sea Shells of the Universe: Automating HI Shell Detection",
-     "With Eric Chen (equal contribution), trained a U-Net to flag expanding gas shells in radio data: patch-level recall 0.97 and F1 0.88 on held-out galaxies. Also found that the standard shell types track how well a hole is resolved more than a clean physical split.",
+     "With Eric Chen (equal contribution), built a pipeline that slices radio data cubes of 19 galaxies into 30,530 standardized position-velocity patches and trains a U-Net to flag expanding gas shells. On galaxies held out from training: patch-level recall about 0.97 and F1 about 0.88. Also found that the catalog's shell types track how well a hole is resolved more than a physical difference.",
      "View paper →", PAPER),
-    ("SeaNN It Comin': Coastal Flood Prediction System",
-     "A deep learning system for predicting coastal flooding events using GRU (Gated Recurrent Unit) neural networks and temporal feature engineering.",
+    ("SeaNN It Comin': Coastal Flood Prediction",
+     "Bidirectional GRU in TensorFlow that forecasts coastal flooding 1 to 14 days ahead at 12 U.S. East Coast tide stations, from 74 engineered features such as tidal harmonics and rolling statistics. Trained on 1950 to 2010 and tested on held-out 2016 to 2020 data: F1 0.80 and MCC 0.80. Floods are about 2% of test days, so these are reported instead of accuracy.",
      "View repo →", GITHUB + "/SeaNN-It-Comin"),
+    ("Hidden Mergers: Self-Supervised Learning on Gamma-Ray Bursts (in progress)",
+     "Built a reproducible pipeline that downloads 1,758 Swift/BAT catalog entries and cuts and quality-checks their light curves, leaving 1,384 long bursts. A contrastive PyTorch encoder (SimCLR) ranks them by similarity to known compact-object mergers; tests, baselines and controls were fixed before seeing results. Every figure records its input file hashes, git commit and software versions.",
+     "View repo →", GITHUB + "/GRB-ML"),
 ]
 LAB = dict(
     org="Gravitational Wave Paleontology Lab", date="Feb 2026 - Present", repo=GITHUB + "/GRB", role="Undergraduate Researcher",
-    summary="Predicting the rates, delay times, and host-galaxy offsets of merger-driven gamma-ray bursts with COMPAS population synthesis.",
+    summary="I predict the rates, delay times and host-galaxy offsets of merger-driven gamma-ray bursts using COMPAS population synthesis.",
     bullets=[
-        "Built a Python pipeline that classifies simulated binary neutron star (BNS) and black hole-neutron star (BHNS) mergers by the gamma-ray burst they could produce, across 40 public COMPAS datasets (20 binary-evolution models for each population). The fiducial model alone has more than 1.3 million mergers.",
-        "Applied physical selection cuts before classification, removing failed common-envelope ejections and neutron stars above the assumed maximum stable mass.",
-        "Computed merger rates across cosmic time using IllustrisTNG star-formation and metallicity histories, and compared them with LIGO-Virgo-KAGRA rates and Swift short gamma-ray bursts.",
+        "Built a Python pipeline that classifies simulated binary neutron star (BNS) and black hole-neutron star (BHNS) mergers by the gamma-ray burst they could produce, across 40 public COMPAS datasets. The fiducial model alone has more than 1.3 million mergers.",
+        "Computed merger rates across cosmic time from IllustrisTNG star-formation and metallicity histories, and compared them with LIGO-Virgo-KAGRA rates and Swift short gamma-ray bursts.",
         "Modeled host-galaxy offsets by integrating binary orbits after supernova kicks, and compared them with observed short gamma-ray bursts using Anderson-Darling tests.",
-        "Tested how results change with binary-evolution model, star-formation history, black hole spin, and class boundaries, and documented which conclusions depend on those assumptions.",
-        "Wrote more than 600 automated tests, including checks against published values. Linting, type checks, and the unit and literature-value tests run in GitHub Actions.",
+        "Wrote more than 600 automated tests, including checks against published values, that run in GitHub Actions with linting and type checks.",
     ])
 JOBS = [LAB, dict(
     org="General Atomics", date="Jun 2025 - Aug 2025", role="Infrastructure Engineering Intern",
-    summary="Supported cloud and on-prem infrastructure operations while building automations and leading applied GenAI adoption.",
+    summary="Helped run cloud and on-prem infrastructure, automated the repetitive parts, and led the IT team's GenAI adoption.",
     bullets=[
-        "Provisioned, configured, and decommissioned Windows/Linux VMs and AWS EC2 instances across a hybrid cloud and on-prem environments.",
-        "Built Python and PowerShell tooling with AKIPS and IPAM APIs, cutting network and orphaned-server audit time by ~95%.",
-        "Led the GA IT team’s GenAI adoption initiative and deployed a RAG onboarding agent on Azure for infrastructure workflows and ran an AI-augmentation panel and workshops for 200+ employees.",
+        "Provisioned, configured and decommissioned Windows/Linux VMs and AWS EC2 instances across a hybrid cloud and on-prem environment.",
+        "Built Python and PowerShell tools on the AKIPS and IPAM APIs that cut network and orphaned-server audit time by ~95%.",
+        "Deployed a RAG onboarding agent on Azure for infrastructure workflows, and ran an AI-augmentation panel and workshops for 200+ employees.",
     ]), dict(
     org="SPACES at UC San Diego", date="Jun 2024 - Jun 2025", role="Academic Success Program Coordinator",
-    summary="Managed UC San Diego’s largest equity-focused textbook program and used data to improve access and purchasing decisions.",
+    summary="Ran UC San Diego’s largest equity-focused textbook program and used data to improve access and purchasing decisions.",
     bullets=[
-        "Served ~900 students annually while managing a $55K budget, inventory, logistics, and vendor coordination.",
-        "Built Python analytics for application and demographic data, reducing processing time by 80%.",
-        "Designed and analyzed a 100+ respondent survey on student cost burden and presented findings to the UC San Diego Academic Senate to inform access policy and funding.",
+        "Served ~900 students a year on a $55K budget, handling inventory, logistics and vendors.",
+        "Built Python analytics for application and demographic data that cut processing time by 80%.",
+        "Designed and analyzed a 100+ respondent survey on student cost burden, and presented the findings to the UC San Diego Academic Senate to inform access policy and funding.",
     ])]
 CLUB = dict(
     org="Astronomy Club at UC San Diego", date="Sep 2024 - Present", site="https://astronomyclubatucsandiego-cloud.github.io/astrowebsite/", role="Vice President",
@@ -74,7 +67,7 @@ CLUB = dict(
         "Created the club website with Astro and TypeScript, including a panel that calculates tonight's sunset, Moon, and planets for UC San Diego. It deploys automatically through GitHub Actions.",
     ])
 RESEARCH = "I study merger-driven gamma-ray bursts with Prof. Floor Broekgaarden, using COMPAS population synthesis to predict BNS/BHNS merger rates, short-GRB class fractions, and host-galaxy offset distributions. My work combines large-scale simulation analysis, cosmic-integration modeling, and statistical comparison with LVK, GRB, and kilonova observations."
-ALBUMS = {"photo-class": "Photography Class", "grad-26": "GRAD ’26", "grad-25": "GRAD ’25", "barcelona": "Barcelona", "tenerife": "Tenerife", "lake-tahoe": "Lake Tahoe"}
+ALBUMS = {"photo-class": "Natural Integration", "grad-26": "GRAD ’26", "grad-25": "GRAD ’25", "barcelona": "Barcelona", "tenerife": "Tenerife", "lake-tahoe": "Lake Tahoe"}
 PHOTOS = json.loads((ROOT / "tools/photos.json").read_text())
 
 COPY = '<button class="copy" type="button" aria-label="Copy to clipboard"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="4" width="11" height="13" rx="2"/><rect x="4" y="8" width="11" height="13" rx="2"/></svg></button>'
@@ -153,7 +146,6 @@ def img(p, sizes, alt, attrs='loading="lazy"'):
             f'width="{p["w"]}" height="{p["h"]}" alt="{alt}" {attrs}>')
 
 
-skills = "".join(f'<div><h3 class="sub">{k}</h3><ul class="chips">{"".join(f"<li>{s}</li>" for s in v)}</ul></div>' for k, v in SKILLS.items())
 projects = "".join(f'<article><h3 class="sub">{t}</h3><p>{d}</p><a class="link" href="{u}">{l}</a></article>' for t, d, l, u in PROJECTS)
 page("", "Joseph Rodriguez", f"""<main class="home">
 <section class="hero"><h1><img class="wordmark" src="/assets/img/wordmark-name.webp" width="1807" height="252" alt="Joseph Rodriguez"></h1>
@@ -161,7 +153,6 @@ page("", "Joseph Rodriguez", f"""<main class="home">
 <p>{TAGLINE}</p>{SOCIAL}</section>
 <section class="row about reveal"><h2 class="label">About</h2><div>{"".join(f"<p>{p}</p>" for p in ABOUT)}</div></section>
 {DIVIDER}
-<section class="row reveal"><h2 class="label">Skills</h2><div class="skills">{skills}</div></section>
 <section class="row projects reveal"><h2 class="label">Projects</h2><div>{projects}</div></section>
 {DIVIDER}
 <section class="row work reveal"><h2 class="label">Work history</h2><div>{"".join(map(entry, JOBS))}</div></section>
@@ -192,16 +183,19 @@ page("photography/", "Photography — Joseph Rodriguez", f"""<main class="narrow
 
 for slug, title in ALBUMS.items():
     cover, *rest = PHOTOS[slug]
-    # Column widths that make both columns end at the same height (792px of photos, 16px gaps)
-    (r0, g0), (r1, g1) = [(sum(p["h"] / p["w"] for p in rest if p["col"] == c), 16 * (sum(p["col"] == c for p in rest) - 1)) for c in (0, 1)]
-    left = (792 * r1 + g1 - g0) / (r0 + r1) / 792
-    cols = "".join(
-        "<div>" + "".join(img(p, "(max-width:809px) 50vw, 396px", p.get("alt") or f"{title} photo {int(p['name'][-2:]) + 1}") for p in rest if p["col"] == c) + "</div>"
-        for c in (0, 1))
+    columns = ""
+    if rest:
+        # Column widths that make both columns end at the same height (792px of photos, 16px gaps)
+        (r0, g0), (r1, g1) = [(sum(p["h"] / p["w"] for p in rest if p["col"] == c), 16 * (sum(p["col"] == c for p in rest) - 1)) for c in (0, 1)]
+        left = (792 * r1 + g1 - g0) / (r0 + r1) / 792
+        cols = "".join(
+            "<div>" + "".join(img(p, "(max-width:809px) 50vw, 396px", p.get("alt") or f"{title} photo {int(p['name'][-2:]) + 1}") for p in rest if p["col"] == c) + "</div>"
+            for c in (0, 1))
+        columns = f'<section class="columns" style="grid-template-columns:{left:.4f}fr {1 - left:.4f}fr">{cols}</section>'
     page(f"photography/{slug}/", f"{title} — Photography", f"""<main class="narrow">
 <a class="back" href="/photography/">← Photography</a><h1 class="h1">{title}</h1>
-{img(cover, "(max-width:809px) 100vw, 808px", cover.get("alt") or f"{title} cover photo", 'class="cover"')}
-<section class="columns" style="grid-template-columns:{left:.4f}fr {1 - left:.4f}fr">{cols}</section>
+{img(cover, "(max-width:809px) 100vw, 808px", cover.get("alt") or f"{title} cover photo", 'class="cover full"' if cover["w"] > cover["h"] else 'class="cover"')}
+{columns}
 </main>""", "album", f"{title}, photographed by Joseph Rodriguez")
 
 page("404.html", "Page not found — Joseph Rodriguez", """<main class="missing"><h1 class="h2">This page doesn't exist.</h1><p>You might have followed a broken link or mistyped the address. Either way, there's nothing here.</p><a class="btn" href="/">Back to home</a></main>""", "notfound")
