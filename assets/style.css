@@ -7,7 +7,7 @@
 :root{--bg:#f5f5f5;--text:#525252;--ink:#000;--line:#d4d4d4;--hover:#dbd9d9;--pad:196px;--ease:cubic-bezier(.44,0,.56,1)}
 *,*::before,*::after{box-sizing:border-box}
 html{overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--text);font:400 14px/21px Geist,Inter,system-ui,sans-serif;letter-spacing:-.02em;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow:hidden;overflow:clip}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--text);font:400 15px/24px Geist,Inter,system-ui,sans-serif;letter-spacing:-.02em;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow:hidden;overflow:clip}
 h1,h2,h3,h4,p,ul{margin:0;padding:0}
 ul{list-style:none}
 img{display:block}
@@ -28,6 +28,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* Main */
 main{padding:96px var(--pad) 0;width:100%}
 .narrow{max-width:calc(808px + 2*var(--pad));margin:0 auto}
+.home{padding-top:32px}
 .divider{height:1px;background:var(--line);border:0;margin:96px 0;width:100%}
 .label{font-size:18px;line-height:30.6px;font-weight:500;letter-spacing:-.04em;color:var(--ink)}
 .h2{font-size:48px;line-height:57.6px;font-weight:700;letter-spacing:-.04em;color:var(--ink)}
@@ -40,7 +41,7 @@ main{padding:96px var(--pad) 0;width:100%}
 .link{display:block;line-height:18px;width:fit-content}
 
 .hero{display:flex;flex-direction:column;align-items:center;text-align:center}
-.hero .wordmark{width:440px;height:137px;object-fit:cover}
+.hero .wordmark{width:366px;max-width:100%;height:auto}
 .hero .portrait{width:256px;height:256px;object-fit:cover;border-radius:8px;margin:32px 0}
 .social{display:flex}
 .social a{width:24px;height:24px;border-radius:4px;transition:background-color .3s}
@@ -51,7 +52,6 @@ main{padding:96px var(--pad) 0;width:100%}
 .i-in{-webkit-mask:url(img/linkedin.svg) center/contain no-repeat;mask:url(img/linkedin.svg) center/contain no-repeat}
 .i-gh{-webkit-mask:url(img/github.svg) center/contain no-repeat;mask:url(img/github.svg) center/contain no-repeat}
 .i-id{-webkit-mask:url(img/orcid.png) center/contain no-repeat;mask:url(img/orcid.png) center/contain no-repeat}
-.actions{display:flex;gap:16px;margin-top:24px}
 .hero .social{margin-top:24px}
 .about{margin-top:98px}
 .about p+p{margin-top:24px}
@@ -64,29 +64,27 @@ main{padding:96px var(--pad) 0;width:100%}
 .projects article+article{margin-top:26px}
 .projects article p{margin:8px 0 9px}
 
-.work .h2{margin-top:-3.6px;margin-bottom:59.2px}
 .job+.job{margin-top:64px}
+.job .sub+.meta{margin-top:2px}
+.job .meta+p{margin-top:12px}
+.job>.link{margin-top:16px}
 .job .date{margin:14.5px 0 15.5px}
 .job ul{display:grid;gap:12px;margin-top:12px}
 .job .sub+p{margin-top:12px}
 .job li{padding-left:16px;position:relative}
-.job li::before{content:"•";position:absolute;left:0;top:0;font:400 16px/19.2px Inter,sans-serif;letter-spacing:0}
+.job li::before{content:"•";position:absolute;left:0;top:0;font:400 16px/24px Inter,sans-serif;letter-spacing:0}
 
-.work+.divider{margin-top:94.8px}
-.contact{padding-top:26.4px}
-.contact .h2{margin-bottom:60.9px}
-.facts{display:grid;grid-template-columns:40% 60%;grid-template-areas:"loc edu" "mail award";row-gap:25.7px}
-.facts .label{margin-bottom:5.7px}
-.loc{grid-area:loc}.edu{grid-area:edu}.mail{grid-area:mail}.award{grid-area:award}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.facts .sub{margin-bottom:4px}
 .email{display:flex;align-items:center;gap:8px}
 .copy{position:relative;width:16px;height:16px;flex:none;color:var(--text)}
 .copy::after{content:"";position:absolute;inset:-8px}
 .copy svg{display:block}
 .copy.done{color:#15803d}
-.contact+.divider{margin:64.8px 0 0}
+.contact+.divider{margin:96px 0 0}
 
 /* Research / photography */
-.intro div p{margin-top:16px}
+.intro p{margin-top:16px;max-width:485px}
 .intro+.divider{margin-bottom:91.2px}
 .position .h2{margin-bottom:59.2px}
 .case .h2{margin:8px 0 48px;font-size:40px;line-height:46px}
@@ -132,11 +130,6 @@ main{padding:96px var(--pad) 0;width:100%}
 
 @media (max-width:1199.98px){
   :root{--pad:64px}
-  .work .h2{margin-top:0;margin-bottom:64px}
-  .work+.divider{margin-top:96px}
-  .contact{padding-top:30px}
-  .contact .h2{margin-bottom:65.7px}
-  .contact+.divider{margin-top:67.4px}
 }
 
 @media (max-width:809.98px){
@@ -154,12 +147,7 @@ main{padding:96px var(--pad) 0;width:100%}
 
   .home .row{grid-template-columns:100%}
   .home .row>.label{padding:1.7px 0 25.7px}
-  .home .job .side{margin-bottom:30.5px}
-  .home .job .date:last-child{margin-bottom:0}
-  .contact{padding-top:16.7px}
-  .contact+.divider{margin-top:79.6px}
-  .facts{grid-template-columns:100%;grid-template-areas:"edu" "award" "loc" "mail"}
-  .facts .edu p,.facts .award p{max-width:215px}
+  .facts{grid-template-columns:100%;gap:24px}
 
   .h1{font-size:min(84px,18vw);line-height:1}
   .intro .h1{font-size:min(84px,12.4vw)}
@@ -172,8 +160,7 @@ main{padding:96px var(--pad) 0;width:100%}
 
   .footer{flex-direction:column;justify-content:flex-end;gap:24px}
 }
-@media (max-width:480px){.hero h1{width:100vw;overflow:hidden;display:flex;justify-content:center}.hero .wordmark{flex:none}}
-@media (max-width:380px){.hero .wordmark{width:calc(100vw + 50px);height:auto}.missing .h2{font-size:40px;line-height:48px}}
+@media (max-width:380px){.missing .h2{font-size:40px;line-height:48px}}
 @media print{.reveal.pre{opacity:1;transform:none}}
 .case sup{line-height:0}
 .about .mail{text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
@@ -188,8 +175,7 @@ main{padding:96px var(--pad) 0;width:100%}
   .footer>div{display:flex;flex-direction:column;align-items:center}
   .footer .wordmark{margin-left:0}
   .footer .social{padding-left:0}
-  .intro,.position .row{grid-template-columns:100%}
-  .intro>.label{display:none}
+  .position .row{grid-template-columns:100%}
   .intro .h1,.intro .h1.mid{font-size:min(64px,14vw);line-height:1.1}
   .position .side{margin-bottom:24px}
 }

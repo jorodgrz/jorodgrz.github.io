@@ -74,16 +74,15 @@ CLUB = dict(
         "Created the club website with Astro and TypeScript, including a panel that calculates tonight's sunset, Moon, and planets for UC San Diego. It deploys automatically through GitHub Actions.",
     ])
 RESEARCH = "I study merger-driven gamma-ray bursts with Prof. Floor Broekgaarden, using COMPAS population synthesis to predict BNS/BHNS merger rates, short-GRB class fractions, and host-galaxy offset distributions. My work combines large-scale simulation analysis, cosmic-integration modeling, and statistical comparison with LVK, GRB, and kilonova observations."
-ALBUMS = {"photo-class": "Photography Class", "grad-26": "GRAD 26'", "grad-25": "GRAD 25'", "barcelona": "Barcelona", "tenerife": "Tenerife", "lake-tahoe": "Lake Tahoe"}
+ALBUMS = {"photo-class": "Photography Class", "grad-26": "GRAD ’26", "grad-25": "GRAD ’25", "barcelona": "Barcelona", "tenerife": "Tenerife", "lake-tahoe": "Lake Tahoe"}
 PHOTOS = json.loads((ROOT / "tools/photos.json").read_text())
 
 COPY = '<button class="copy" type="button" aria-label="Copy to clipboard"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="4" width="11" height="13" rx="2"/><rect x="4" y="8" width="11" height="13" rx="2"/></svg></button>'
 MAIL = f'<div class="email"><a href="mailto:{CONTACT}">{CONTACT}</a>{COPY}</div>'
 SOCIAL = f'<div class="social"><a href="{LINKEDIN}" aria-label="LinkedIn"><i class="i-in"></i></a><a href="{GITHUB}" aria-label="GitHub"><i class="i-gh"></i></a><a href="{ORCID}" aria-label="ORCID"><i class="i-id"></i></a></div>'
 DIVIDER = '<hr class="divider">'
-# The Résumé button appears once assets/resume.pdf exists.
+# The Résumé link appears in the top navigation once assets/resume.pdf exists.
 RESUME = '<a class="btn" href="/assets/resume.pdf">Résumé</a>' if (ROOT / "assets/resume.pdf").exists() else ""
-ACTIONS = f'<div class="actions">{RESUME}</div>' if RESUME else ""
 
 
 def page(path, title, body, cls="", desc=DESCRIPTION):
@@ -113,7 +112,7 @@ def page(path, title, body, cls="", desc=DESCRIPTION):
 <header class="header">
 <a class="logo" href="/"><img src="/assets/img/logo.webp" width="1672" height="608" alt="Joseph Rodriguez, home"></a>
 <button class="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button>
-<nav class="nav" id="nav"><a class="btn" href="/research/">Research</a><a class="btn" href="/photography/">Photography</a><a class="btn" href="/#contacts">Contact</a></nav>
+<nav class="nav" id="nav"><a class="btn" href="/research/">Research</a>{RESUME}<a class="btn" href="/photography/">Photography</a><a class="btn" href="/#contacts">Contact</a></nav>
 </header>
 {body}
 <footer class="footer reveal">
@@ -138,6 +137,16 @@ def job(j, summary=None):
             f'<div><h4 class="sub">{j["role"]}</h4><p>{summary or j["summary"]}</p><ul>{items}</ul></div></article>')
 
 
+def entry(j):
+    """A job on the home page: everything in the right column, under the section label."""
+    link = (f'<a class="link" href="{j["site"]}">View website →</a>' if "site" in j
+            else f'<a class="link" href="{j["repo"]}">View repo →</a>' if "repo" in j else "")
+    meta = " · ".join(x for x in (j["role"], j["date"]) if x)
+    items = "".join(f"<li>{b}</li>" for b in j["bullets"])
+    return (f'<article class="job"><h3 class="sub">{j["org"]}</h3><p class="meta">{meta}</p>'
+            f'<p>{j["summary"]}</p><ul>{items}</ul>{link}</article>')
+
+
 def img(p, sizes, alt, attrs='loading="lazy"'):
     u = f'/assets/photos/{p["name"]}'
     return (f'<img src="{u}-1600.webp" srcset="{u}-640.webp 640w, {u}-1600.webp 1600w" sizes="{sizes}" '
@@ -146,37 +155,37 @@ def img(p, sizes, alt, attrs='loading="lazy"'):
 
 skills = "".join(f'<div><h3 class="sub">{k}</h3><ul class="chips">{"".join(f"<li>{s}</li>" for s in v)}</ul></div>' for k, v in SKILLS.items())
 projects = "".join(f'<article><h3 class="sub">{t}</h3><p>{d}</p><a class="link" href="{u}">{l}</a></article>' for t, d, l, u in PROJECTS)
-page("", "Joseph Rodriguez", f"""<main>
-<section class="hero"><h1><img class="wordmark" src="/assets/img/wordmark.webp" width="2172" height="680" alt="Joseph Rodriguez, Portfolio"></h1>
+page("", "Joseph Rodriguez", f"""<main class="home">
+<section class="hero"><h1><img class="wordmark" src="/assets/img/wordmark-name.webp" width="1807" height="252" alt="Joseph Rodriguez"></h1>
 <img class="portrait" src="/assets/img/portrait.webp" width="256" height="256" alt="Portrait of Joseph Rodriguez">
-<p>{TAGLINE}</p>{ACTIONS}{SOCIAL}</section>
+<p>{TAGLINE}</p>{SOCIAL}</section>
 <section class="row about reveal"><h2 class="label">About</h2><div>{"".join(f"<p>{p}</p>" for p in ABOUT)}</div></section>
 {DIVIDER}
 <section class="row reveal"><h2 class="label">Skills</h2><div class="skills">{skills}</div></section>
 <section class="row projects reveal"><h2 class="label">Projects</h2><div>{projects}</div></section>
 {DIVIDER}
-<section class="work reveal"><h2 class="h2">Work history</h2>{"".join(map(job, JOBS))}</section>
+<section class="row work reveal"><h2 class="label">Work history</h2><div>{"".join(map(entry, JOBS))}</div></section>
 {DIVIDER}
-<section class="work reveal"><h2 class="h2">Leadership</h2>{job(CLUB)}</section>
+<section class="row work reveal"><h2 class="label">Leadership</h2><div>{entry(CLUB)}</div></section>
 {DIVIDER}
-<section class="contact reveal" id="contacts"><h2 class="h2">Contact</h2><div class="facts">
-<div class="loc"><h3 class="label">Location</h3><p>Los Angeles, California</p></div>
-<div class="edu"><h3 class="label">Education</h3><p>UC San Diego, B.S. in Astrophysical Sciences, expected June 2027.</p></div>
-<div class="mail"><h3 class="label">Email</h3>{MAIL}</div>
-<div class="award"><h3 class="label">Awards</h3><p>Hispanic Scholarship Fund Scholar</p></div>
+<section class="row contact reveal" id="contacts"><h2 class="label">Contact</h2><div class="facts">
+<div><h3 class="sub">Location</h3><p>Los Angeles, California</p></div>
+<div><h3 class="sub">Education</h3><p>UC San Diego, B.S. in Astrophysical Sciences, expected June 2027.</p></div>
+<div><h3 class="sub">Email</h3>{MAIL}</div>
+<div><h3 class="sub">Awards</h3><p>Hispanic Scholarship Fund Scholar</p></div>
 </div></section>
 {DIVIDER}
 </main>""", "home")
 
 page("research/", "Research — Joseph Rodriguez", f"""<main class="narrow">
-<section class="row intro"><p class="label">Research</p><div><h1 class="h1">Research</h1><p>{RESEARCH}</p></div></section>
+<section class="intro"><h1 class="h1">Research</h1><p>{RESEARCH}</p></section>
 {DIVIDER}
 <section class="position"><h2 class="h2">Current Position</h2>{job(LAB)}</section>
 </main>""")
 
 tiles = "".join(f'<a class="tile" href="/photography/{s}/">{img(PHOTOS[s][0], "(max-width:809px) 60vw, 600px", "", "")}<span>{t}</span></a>' for s, t in ALBUMS.items())
 page("photography/", "Photography — Joseph Rodriguez", f"""<main class="narrow">
-<section class="row intro"><p class="label">Photography</p><div><h1 class="h1 mid">Photography</h1><p>Based in Los Angeles, California</p></div></section>
+<section class="intro"><h1 class="h1 mid">Photography</h1><p>Based in Los Angeles, California</p></section>
 {DIVIDER}
 <section class="tiles">{tiles}</section>
 </main>""")
